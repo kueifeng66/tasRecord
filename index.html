@@ -2360,6 +2360,8 @@
 
     const DEFAULT_UNIT = "資管中心桃園系統臺";
     const DEFAULT_TITLE = "裝備經歷故障檢修紀錄表";
+    // 預設參與人員快速選單（日後可直接在此陣列增減同仁姓名）
+    const DEFAULT_PEOPLE = ["許世勳", "呂明峯", "洪柜峰", "周育稔", "林宏儒", "羅應順", "黃經洲", "委外", "全體同仁"];
 
     // 辨識「同案件436」「案件 436」「案件編號436」之正規表示式
     const CASE_REF_REGEX = /(?:同)?案件(?:編號)?\s*#?([A-Za-z0-9]+(?:-[A-Za-z0-9]+)?)/g;
@@ -4080,9 +4082,10 @@
         }));
       }
 
+      const allPeople = [...new Set([...DEFAULT_PEOPLE])];
       const pChips = document.getElementById("personQuickChips");
       clearNode(pChips);
-      for (const p of people.slice(0, 6)) {
+      for (const p of allPeople) {
         pChips.appendChild(el("button", {
           type: "button",
           className: "chip-btn",
