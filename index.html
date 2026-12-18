@@ -1292,6 +1292,205 @@
       color: var(--text-primary);
     }
 
+    /* 24 小時制 3D 滾輪時間選擇器（參考 ref 資料夾 CylinderWheelColumn 設計） */
+    .time-digital-input {
+      width: 68px;
+      height: 26px;
+      padding: 0 0.35rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    .time-digital-input[aria-invalid="true"] {
+      border-color: var(--c-danger);
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25);
+    }
+
+    .drum-wheel-picker {
+      --drum-bg: linear-gradient(180deg, #D8E2EE 0%, #F1F5F9 22%, #FFFFFF 50%, #F1F5F9 78%, #D8E2EE 100%);
+      --drum-fade: linear-gradient(180deg,
+        rgba(226, 232, 240, 0.92) 0%,
+        rgba(226, 232, 240, 0.28) 22%,
+        rgba(226, 232, 240, 0) 36%,
+        rgba(226, 232, 240, 0) 64%,
+        rgba(226, 232, 240, 0.28) 78%,
+        rgba(226, 232, 240, 0.92) 100%);
+      --drum-lens-bg: rgba(2, 132, 199, 0.11);
+      --drum-lens-border: rgba(2, 132, 199, 0.65);
+      --drum-item-fg: rgba(51, 65, 85, 0.65);
+      --drum-active-fg: #0F2A47;
+      --drum-pointer-fg: #0284C7;
+
+      position: relative;
+      width: 100%;
+      height: 92px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--drum-bg);
+      box-shadow: inset 0 4px 10px rgba(15, 23, 42, 0.10), inset 0 -4px 10px rgba(15, 23, 42, 0.10);
+      display: flex;
+      align-items: stretch;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .drum-wheel-picker {
+        --drum-bg: linear-gradient(180deg, #060D18 0%, #0D1E33 22%, #163252 50%, #0D1E33 78%, #060D18 100%);
+        --drum-fade: linear-gradient(180deg,
+          rgba(7, 15, 28, 0.94) 0%,
+          rgba(7, 15, 28, 0.32) 22%,
+          rgba(7, 15, 28, 0) 36%,
+          rgba(7, 15, 28, 0) 64%,
+          rgba(7, 15, 28, 0.32) 78%,
+          rgba(7, 15, 28, 0.94) 100%);
+        --drum-lens-bg: rgba(56, 189, 248, 0.16);
+        --drum-lens-border: rgba(56, 189, 248, 0.78);
+        --drum-item-fg: rgba(148, 163, 184, 0.68);
+        --drum-active-fg: #F8FAFC;
+        --drum-pointer-fg: #38BDF8;
+        box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.72), inset 0 -6px 14px rgba(0, 0, 0, 0.72);
+      }
+    }
+
+    :root[data-theme="dark"] .drum-wheel-picker {
+      --drum-bg: linear-gradient(180deg, #060D18 0%, #0D1E33 22%, #163252 50%, #0D1E33 78%, #060D18 100%);
+      --drum-fade: linear-gradient(180deg,
+        rgba(7, 15, 28, 0.94) 0%,
+        rgba(7, 15, 28, 0.32) 22%,
+        rgba(7, 15, 28, 0) 36%,
+        rgba(7, 15, 28, 0) 64%,
+        rgba(7, 15, 28, 0.32) 78%,
+        rgba(7, 15, 28, 0.94) 100%);
+      --drum-lens-bg: rgba(56, 189, 248, 0.16);
+      --drum-lens-border: rgba(56, 189, 248, 0.78);
+      --drum-item-fg: rgba(148, 163, 184, 0.68);
+      --drum-active-fg: #F8FAFC;
+      --drum-pointer-fg: #38BDF8;
+      box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.72), inset 0 -6px 14px rgba(0, 0, 0, 0.72);
+    }
+
+    .drum-wheel-picker::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: var(--drum-fade);
+      z-index: 4;
+    }
+
+    .drum-picker-highlight {
+      position: absolute;
+      top: 50%;
+      left: 5px;
+      right: 5px;
+      height: 30px;
+      transform: translateY(-50%);
+      background: var(--drum-lens-bg);
+      border-top: 1.5px solid var(--drum-lens-border);
+      border-bottom: 1.5px solid var(--drum-lens-border);
+      border-radius: 5px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .drum-picker-highlight::before,
+    .drum-picker-highlight::after {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      color: var(--drum-pointer-fg);
+      line-height: 1;
+    }
+
+    .drum-picker-highlight::before { content: "▸"; left: 5px; }
+    .drum-picker-highlight::after { content: "◂"; right: 5px; }
+
+    .drum-picker-column {
+      position: relative;
+      flex: 1;
+      height: 100%;
+      overflow: hidden;
+      perspective: 520px;
+      perspective-origin: center center;
+      cursor: ns-resize;
+      touch-action: none;
+      outline: none;
+      z-index: 3;
+    }
+
+    .drum-picker-column:active {
+      cursor: grabbing;
+    }
+
+    .drum-picker-column:focus-visible {
+      outline: 2px solid var(--c-accent);
+      outline-offset: -2px;
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .drum-picker-separator {
+      width: 14px;
+      height: 70%;
+      margin: auto 0;
+      z-index: 3;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      color: var(--drum-pointer-fg);
+    }
+
+    .drum-picker-separator::after {
+      content: ":";
+    }
+
+    .drum-picker-wheel {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    .drum-picker-item {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 28px;
+      margin-top: -14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--drum-item-fg);
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform-origin: center center;
+      will-change: transform, opacity;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .drum-picker-item.active {
+      color: var(--drum-active-fg);
+      font-size: 17px;
+      font-weight: 900;
+    }
+
     /* 詳情抽屜樣式 */
     .detail-meta-grid {
       display: grid;
@@ -2087,9 +2286,24 @@
         </div>
 
         <div class="form-field">
-          <label for="fTime"><span>發生時間（24 小時制） <span class="req-star" aria-hidden="true">*</span></span></label>
-          <input type="time" id="fTime" name="time" class="input-ctrl" required aria-describedby="errTime">
-          <div class="field-hint">台灣當地時間 HH:MM，不做時區轉換</div>
+          <label for="fTime">
+            <span>發生時間（24H） <span class="req-star" aria-hidden="true">*</span></span>
+            <span style="display:inline-flex;align-items:center;gap:0.35rem;">
+              <input type="text" id="fTime" name="time" class="time-digital-input tabular" maxlength="5" inputmode="numeric" required placeholder="HH:MM" autocorrect="off" spellcheck="false" aria-describedby="errTime" title="24 小時制 HH:MM（00:00～23:59）">
+              <button type="button" id="btnFillNowTime" class="chip-btn">現在</button>
+            </span>
+          </label>
+          <div id="fTimeDrumPicker" class="drum-wheel-picker" aria-label="24 小時制滾輪時間選擇器">
+            <div class="drum-picker-highlight" aria-hidden="true"></div>
+            <div id="fTimeHoursCol" class="drum-picker-column" tabindex="0" role="spinbutton" aria-label="選擇小時（00 至 23 時）" aria-valuemin="0" aria-valuemax="23" aria-valuenow="0">
+              <div class="drum-picker-wheel"></div>
+            </div>
+            <div class="drum-picker-separator" aria-hidden="true"></div>
+            <div id="fTimeMinutesCol" class="drum-picker-column" tabindex="0" role="spinbutton" aria-label="選擇分鐘（00 至 59 分）" aria-valuemin="0" aria-valuemax="59" aria-valuenow="0">
+              <div class="drum-picker-wheel"></div>
+            </div>
+          </div>
+          <div class="field-hint">滑鼠移至滾輪即可調整（00:00～23:59）</div>
           <div id="errTime" class="field-error"></div>
         </div>
 
@@ -2111,7 +2325,10 @@
         <div class="form-field is-span-2">
           <label for="fCompletedDate">
             <span>完成日期 <span id="reqCompStar" class="req-star" hidden>*</span></span>
-            <button type="button" id="btnFillToday" class="chip-btn" hidden>填入今日</button>
+            <span style="display:inline-flex;gap:0.35rem;">
+              <button type="button" id="btnFillSameDate" class="chip-btn" hidden>同發生日期</button>
+              <button type="button" id="btnFillToday" class="chip-btn" hidden>填入今日</button>
+            </span>
           </label>
           <input type="date" id="fCompletedDate" name="completedDate" class="input-ctrl" disabled aria-describedby="errCompletedDate">
           <div id="errCompletedDate" class="field-error"></div>
@@ -4039,8 +4256,411 @@
     });
 
     // =========================================================================
-    // 10. 新增／編輯案件抽屜、驗證與未儲存變更保護
+    // 10. 新增／編輯案件表單、24H 3D 滾輪時間選擇器、驗證與未儲存變更保護
     // =========================================================================
+    const clampWheel = (val, min, max) => Math.max(min, Math.min(max, val));
+    const modWheel = (n, m) => ((n % m) + m) % m;
+
+    // 參考 ref/script.js 之 3D Cylinder Drum Wheel Picker（純 DOM API 渲染，支援滑鼠中鍵滾輪、拖曳慣性與鍵盤）
+    class CylinderWheelColumn {
+      constructor({
+        container,
+        wheelEl,
+        items,
+        itemHeight = 28,
+        cylinderRadius = 50,
+        angleStep = 25,
+        maxVisibleDelta = 2.35,
+        circularWrap = true,
+        onChange
+      }) {
+        this.container = container;
+        this.wheelEl = wheelEl;
+        this.items = items; // [{ value, pad, suffix, label }]
+        this.itemHeight = itemHeight;
+        this.cylinderRadius = cylinderRadius;
+        this.angleStep = angleStep;
+        this.maxVisibleDelta = maxVisibleDelta;
+        this.circularWrap = circularWrap;
+        this.onChange = onChange;
+
+        this.currentIndex = 0;
+        this.floatIndex = 0;
+        this.isDragging = false;
+        this.startY = 0;
+        this.startFloatIndex = 0;
+        this.lastY = 0;
+        this.lastTime = 0;
+        this.velocity = 0;
+        this.dragDistance = 0;
+        this.animId = null;
+        this.wheelTimer = null;
+        this.pendingWheelTarget = null;
+        this.visibleIndices = new Set();
+
+        this.render();
+        this.bindEvents();
+      }
+
+      render() {
+        clearNode(this.wheelEl);
+        const frag = document.createDocumentFragment();
+        this.domItems = this.items.map((item, idx) => {
+          const div = el("div", {
+            className: "drum-picker-item",
+            textContent: item.pad,
+            dataset: { index: String(idx), value: String(item.value) }
+          });
+          div.style.display = "none";
+          frag.appendChild(div);
+          return div;
+        });
+        this.wheelEl.appendChild(frag);
+      }
+
+      updateVisuals(fIndex, emitLive = false) {
+        const len = this.items.length;
+        if (len === 0) return;
+
+        this.floatIndex = fIndex;
+        const centerInt = Math.round(fIndex);
+        const frac = fIndex - centerInt;
+        const normalizedNearest = this.circularWrap
+          ? modWheel(centerInt, len)
+          : clampWheel(centerInt, 0, len - 1);
+
+        if (normalizedNearest !== this.currentIndex) {
+          this.currentIndex = normalizedNearest;
+          if (emitLive) this.onChange?.(this.items[this.currentIndex], false);
+        }
+
+        const maxStep = Math.ceil(this.maxVisibleDelta);
+        const nextVisible = new Set();
+        const rad = Math.PI / 180;
+
+        for (let k = -maxStep; k <= maxStep; k++) {
+          const delta = k - frac;
+          if (Math.abs(delta) > this.maxVisibleDelta) continue;
+
+          let itemIdx = centerInt + k;
+          if (this.circularWrap) {
+            itemIdx = modWheel(itemIdx, len);
+          } else if (itemIdx < 0 || itemIdx >= len) {
+            continue;
+          }
+
+          nextVisible.add(itemIdx);
+          const dom = this.domItems[itemIdx];
+          if (!this.visibleIndices.has(itemIdx)) {
+            dom.style.display = "flex";
+          }
+
+          const thetaDeg = delta * this.angleStep;
+          const thetaRad = thetaDeg * rad;
+          const y = this.cylinderRadius * Math.sin(thetaRad);
+          const z = this.cylinderRadius * (Math.cos(thetaRad) - 1);
+          const opacity = Math.max(0.18, Math.pow(Math.cos(thetaRad), 2.3));
+          const scale = 1 - (1 - Math.cos(thetaRad)) * 0.42;
+
+          dom.style.transform = `translate3d(0, ${y.toFixed(2)}px, ${z.toFixed(2)}px) rotateX(${(-thetaDeg).toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+          dom.style.opacity = opacity.toFixed(3);
+          dom.classList.toggle("active", Math.abs(delta) < 0.35);
+        }
+
+        for (const oldIdx of this.visibleIndices) {
+          if (!nextVisible.has(oldIdx)) {
+            const dom = this.domItems[oldIdx];
+            dom.style.display = "none";
+            dom.classList.remove("active");
+          }
+        }
+        this.visibleIndices = nextVisible;
+
+        const active = this.items[this.currentIndex];
+        if (active) {
+          this.container.setAttribute("aria-valuenow", String(active.value));
+          this.container.setAttribute("aria-valuetext", active.label);
+        }
+      }
+
+      animateDelta(startF, change, finalNormalizedIdx, duration, notify) {
+        if (this.animId) cancelAnimationFrame(this.animId);
+        if (Math.abs(change) < 0.001) {
+          this.updateVisuals(finalNormalizedIdx, false);
+          this.floatIndex = finalNormalizedIdx;
+          this.currentIndex = finalNormalizedIdx;
+          this.pendingWheelTarget = null;
+          if (notify) this.onChange?.(this.items[finalNormalizedIdx], true);
+          return;
+        }
+
+        const startTime = performance.now();
+        const step = (ts) => {
+          const t = Math.min(1, (ts - startTime) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          this.updateVisuals(startF + change * eased, notify);
+
+          if (t < 1) {
+            this.animId = requestAnimationFrame(step);
+          } else {
+            this.updateVisuals(finalNormalizedIdx, false);
+            this.floatIndex = finalNormalizedIdx;
+            this.currentIndex = finalNormalizedIdx;
+            this.pendingWheelTarget = null;
+            if (notify) this.onChange?.(this.items[finalNormalizedIdx], true);
+          }
+        };
+        this.animId = requestAnimationFrame(step);
+      }
+
+      snapTo(targetIdx, duration = 200, notify = true) {
+        const len = this.items.length;
+        const startF = this.floatIndex;
+        let finalIdx;
+        let change;
+        if (this.circularWrap) {
+          finalIdx = modWheel(Math.round(targetIdx), len);
+          const currentMod = modWheel(startF, len);
+          change = finalIdx - currentMod;
+          if (change > len / 2) change -= len;
+          else if (change < -len / 2) change += len;
+        } else {
+          finalIdx = clampWheel(Math.round(targetIdx), 0, len - 1);
+          change = finalIdx - startF;
+        }
+        this.animateDelta(startF, change, finalIdx, duration, notify);
+      }
+
+      stepBy(deltaSteps, duration = 135) {
+        const len = this.items.length;
+        const base = this.pendingWheelTarget !== null
+          ? this.pendingWheelTarget
+          : Math.round(this.floatIndex);
+        this.pendingWheelTarget = base + deltaSteps;
+        const finalIdx = this.circularWrap
+          ? modWheel(this.pendingWheelTarget, len)
+          : clampWheel(this.pendingWheelTarget, 0, len - 1);
+        const change = this.circularWrap
+          ? (this.pendingWheelTarget - this.floatIndex)
+          : (finalIdx - this.floatIndex);
+        this.animateDelta(this.floatIndex, change, finalIdx, duration, true);
+      }
+
+      setImmediate(idx, notify = false) {
+        if (this.animId) cancelAnimationFrame(this.animId);
+        this.pendingWheelTarget = null;
+        const len = this.items.length;
+        const norm = this.circularWrap ? modWheel(idx, len) : clampWheel(idx, 0, len - 1);
+        this.updateVisuals(norm, false);
+        this.floatIndex = norm;
+        this.currentIndex = norm;
+        if (notify) this.onChange?.(this.items[norm], true);
+      }
+
+      bindEvents() {
+        const getClientY = (e) => e.clientY ?? e.touches?.[0]?.clientY ?? 0;
+
+        const onPointerMove = (e) => {
+          if (!this.isDragging) return;
+          const clientY = getClientY(e);
+          this.dragDistance += Math.abs(clientY - this.lastY);
+
+          let candidate = this.startFloatIndex + -(clientY - this.startY) / this.itemHeight;
+          const max = this.items.length - 1;
+          if (!this.circularWrap) {
+            if (candidate < 0) candidate *= 0.25;
+            else if (candidate > max) candidate = max + (candidate - max) * 0.25;
+          }
+
+          const ts = performance.now();
+          const dt = ts - this.lastTime;
+          if (dt > 10) {
+            this.velocity = -(clientY - this.lastY) / this.itemHeight / (dt / 16.67);
+            this.lastY = clientY;
+            this.lastTime = ts;
+          }
+          this.updateVisuals(candidate, true);
+        };
+
+        const onPointerUp = (e) => {
+          if (!this.isDragging) return;
+          this.isDragging = false;
+          window.removeEventListener("pointermove", onPointerMove);
+          window.removeEventListener("pointerup", onPointerUp);
+          window.removeEventListener("pointercancel", onPointerUp);
+
+          const len = this.items.length;
+          const max = len - 1;
+          if (this.dragDistance < 5) {
+            const itemEl = e.target.closest?.("[data-index]");
+            if (itemEl) {
+              this.snapTo(parseInt(itemEl.dataset.index, 10), 200, true);
+              return;
+            }
+          }
+
+          if (Math.abs(this.velocity) > 0.08) {
+            let currentF = this.floatIndex;
+            let v = this.velocity;
+            const momentumStep = () => {
+              v *= 0.92;
+              currentF += v;
+              const outOfBounds = !this.circularWrap && (currentF < -0.5 || currentF > max + 0.5);
+              if (outOfBounds || Math.abs(v) < 0.02) {
+                const target = this.circularWrap
+                  ? modWheel(Math.round(currentF), len)
+                  : Math.round(clampWheel(currentF, 0, max));
+                this.snapTo(target, 180, true);
+              } else {
+                this.updateVisuals(currentF, true);
+                this.animId = requestAnimationFrame(momentumStep);
+              }
+            };
+            this.animId = requestAnimationFrame(momentumStep);
+          } else {
+            const target = this.circularWrap
+              ? modWheel(Math.round(this.floatIndex), len)
+              : Math.round(clampWheel(this.floatIndex, 0, max));
+            this.snapTo(target, 170, true);
+          }
+        };
+
+        this.container.addEventListener("pointerdown", (e) => {
+          if (this.animId) cancelAnimationFrame(this.animId);
+          this.pendingWheelTarget = null;
+          this.isDragging = true;
+          const clientY = getClientY(e);
+          this.startY = this.lastY = clientY;
+          this.startFloatIndex = this.floatIndex;
+          this.lastTime = performance.now();
+          this.velocity = 0;
+          this.dragDistance = 0;
+
+          window.addEventListener("pointermove", onPointerMove);
+          window.addEventListener("pointerup", onPointerUp);
+          window.addEventListener("pointercancel", onPointerUp);
+          if (e.pointerId && this.container.setPointerCapture) {
+            try { this.container.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+        });
+
+        // 支援滑鼠中鍵滾輪（單格精準 1 單位步進，Shift+滾輪為 5 單位；觸控板連續滑動自動吸附）
+        this.container.addEventListener("wheel", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (e.deltaY === 0) return;
+
+          const isDiscreteNotch = e.deltaMode !== 0 || Math.abs(e.deltaY) >= 40;
+          if (isDiscreteNotch) {
+            const dir = Math.sign(e.deltaY) * (e.shiftKey ? 5 : 1);
+            this.stepBy(dir, 130);
+          } else {
+            if (this.animId) cancelAnimationFrame(this.animId);
+            this.pendingWheelTarget = null;
+            const len = this.items.length;
+            const rawCandidate = this.floatIndex + (e.deltaY / this.itemHeight) * 0.55;
+            const candidate = this.circularWrap ? rawCandidate : clampWheel(rawCandidate, 0, len - 1);
+            this.updateVisuals(candidate, true);
+            clearTimeout(this.wheelTimer);
+            this.wheelTimer = setTimeout(() => {
+              const target = this.circularWrap ? modWheel(Math.round(this.floatIndex), len) : Math.round(this.floatIndex);
+              this.snapTo(target, 150, true);
+            }, 100);
+          }
+        }, { passive: false });
+
+        this.container.addEventListener("keydown", (e) => {
+          const stepMap = {
+            ArrowUp: -1,
+            ArrowDown: 1,
+            PageUp: -5,
+            PageDown: 5,
+            Home: -this.currentIndex,
+            End: this.items.length - 1 - this.currentIndex
+          };
+          if (e.key in stepMap) {
+            e.preventDefault();
+            this.stepBy(stepMap[e.key], 160);
+          }
+        });
+      }
+    }
+
+    const HOURS_24_ITEMS = Array.from({ length: 24 }, (_, i) => {
+      const pad = String(i).padStart(2, "0");
+      return { value: i, pad, label: pad };
+    });
+
+    const MINUTES_60_ITEMS = Array.from({ length: 60 }, (_, i) => {
+      const pad = String(i).padStart(2, "0");
+      return { value: i, pad, label: pad };
+    });
+
+    let formHoursWheel = null;
+    let formMinutesWheel = null;
+    let syncingFormTimeWheel = false;
+
+    function initFormTimeDrumPicker() {
+      if (formHoursWheel && formMinutesWheel) return;
+      const hCol = document.getElementById("fTimeHoursCol");
+      const mCol = document.getElementById("fTimeMinutesCol");
+      const hWheelEl = hCol?.querySelector?.(".drum-picker-wheel");
+      const mWheelEl = mCol?.querySelector?.(".drum-picker-wheel");
+      if (!hCol || !mCol || !hWheelEl || !mWheelEl) return;
+
+      const syncInputFromWheels = () => {
+        if (syncingFormTimeWheel) return;
+        const hh = String(HOURS_24_ITEMS[formHoursWheel.currentIndex]?.value ?? 0).padStart(2, "0");
+        const mm = String(MINUTES_60_ITEMS[formMinutesWheel.currentIndex]?.value ?? 0).padStart(2, "0");
+        const inp = document.getElementById("fTime");
+        inp.value = `${hh}:${mm}`;
+        inp.removeAttribute("aria-invalid");
+        document.getElementById("errTime").textContent = "";
+      };
+
+      formHoursWheel = new CylinderWheelColumn({
+        container: hCol,
+        wheelEl: hWheelEl,
+        items: HOURS_24_ITEMS,
+        onChange: syncInputFromWheels
+      });
+
+      formMinutesWheel = new CylinderWheelColumn({
+        container: mCol,
+        wheelEl: mWheelEl,
+        items: MINUTES_60_ITEMS,
+        onChange: syncInputFromWheels
+      });
+
+      formHoursWheel.setImmediate(0, false);
+      formMinutesWheel.setImmediate(0, false);
+    }
+
+    function setFormTimeValue(hhmmStr, animate = false) {
+      initFormTimeDrumPicker();
+      const raw = String(hhmmStr || "00:00").trim();
+      const m = /^(\d{1,2}):(\d{1,2})$/.exec(raw);
+      const h = m ? clampWheel(parseInt(m[1], 10) || 0, 0, 23) : 0;
+      const mi = m ? clampWheel(parseInt(m[2], 10) || 0, 0, 59) : 0;
+      const formatted = `${String(h).padStart(2, "0")}:${String(mi).padStart(2, "0")}`;
+
+      const inp = document.getElementById("fTime");
+      inp.value = formatted;
+      inp.removeAttribute("aria-invalid");
+      document.getElementById("errTime").textContent = "";
+
+      if (formHoursWheel && formMinutesWheel) {
+        syncingFormTimeWheel = true;
+        if (animate) {
+          formHoursWheel.snapTo(h, 200, false);
+          formMinutesWheel.snapTo(mi, 200, false);
+        } else {
+          formHoursWheel.setImmediate(h, false);
+          formMinutesWheel.setImmediate(mi, false);
+        }
+        syncingFormTimeWheel = false;
+      }
+    }
     function serializeCaseForm() {
       const status = document.getElementById("fStatusY").checked ? "Y" : "N";
       return JSON.stringify({
@@ -4072,12 +4692,14 @@
       const isY = document.getElementById("fStatusY").checked;
       const compInput = document.getElementById("fCompletedDate");
       const star = document.getElementById("reqCompStar");
+      const btnSameDate = document.getElementById("btnFillSameDate");
       const btnToday = document.getElementById("btnFillToday");
 
       if (isY) {
         compInput.disabled = false;
         compInput.required = true;
         star.hidden = false;
+        btnSameDate.hidden = false;
         btnToday.hidden = false;
       } else {
         compInput.value = "";
@@ -4086,6 +4708,7 @@
         compInput.removeAttribute("aria-invalid");
         document.getElementById("errCompletedDate").textContent = "";
         star.hidden = true;
+        btnSameDate.hidden = true;
         btnToday.hidden = true;
       }
     }
@@ -4156,7 +4779,7 @@
       document.getElementById("fCaseNo").value = suggestNextCaseNo();
       document.getElementById("fUnit").value = "";
       document.getElementById("fDate").value = getLocalTodayStr();
-      document.getElementById("fTime").value = getLocalNowTimeStr();
+      setFormTimeValue(getLocalNowTimeStr(), false);
       document.getElementById("fStatusN").checked = true;
       document.getElementById("fCompletedDate").value = "";
       document.getElementById("fSymptom").value = "";
@@ -4191,7 +4814,7 @@
       document.getElementById("fCaseNo").value = c.caseNo;
       document.getElementById("fUnit").value = c.unit;
       document.getElementById("fDate").value = c.date;
-      document.getElementById("fTime").value = c.time || "00:00";
+      setFormTimeValue(c.time || "00:00", false);
       if (c.status === "Y") document.getElementById("fStatusY").checked = true;
       else document.getElementById("fStatusN").checked = true;
       syncFormStatusControls();
@@ -4225,7 +4848,7 @@
       document.getElementById("fCaseNo").value = suggestNextCaseNo();
       document.getElementById("fUnit").value = sourceCase.unit;
       document.getElementById("fDate").value = getLocalTodayStr();
-      document.getElementById("fTime").value = getLocalNowTimeStr();
+      setFormTimeValue(getLocalNowTimeStr(), false);
       document.getElementById("fStatusN").checked = true;
       syncFormStatusControls();
       document.getElementById("fCompletedDate").value = "";
@@ -7789,12 +8412,60 @@
         if (state.activeDetailKey) confirmSoftDeleteCase(state.activeDetailKey);
       });
 
-      // 案件表單抽屜事件與即時驗證回饋
+      // 案件表單抽屜事件、24H 滾輪時間同步與即時驗證回饋
+      initFormTimeDrumPicker();
+      document.getElementById("btnFillNowTime").addEventListener("click", () => {
+        setFormTimeValue(getLocalNowTimeStr(), true);
+      });
+      document.getElementById("fTime").addEventListener("input", (e) => {
+        const m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(e.target.value.trim());
+        if (m && formHoursWheel && formMinutesWheel) {
+          syncingFormTimeWheel = true;
+          formHoursWheel.snapTo(parseInt(m[1], 10), 180, false);
+          formMinutesWheel.snapTo(parseInt(m[2], 10), 180, false);
+          syncingFormTimeWheel = false;
+        }
+      });
+      document.getElementById("fTime").addEventListener("blur", (e) => {
+        const raw = e.target.value.trim();
+        let h = null, mi = null;
+        const mColon = /^(\d{1,2}):(\d{1,2})$/.exec(raw);
+        const mDigits = /^(\d{2})(\d{2})$/.exec(raw);
+        if (mColon) { h = Number(mColon[1]); mi = Number(mColon[2]); }
+        else if (mDigits) { h = Number(mDigits[1]); mi = Number(mDigits[2]); }
+        if (h !== null && h >= 0 && h <= 23 && mi >= 0 && mi <= 59) {
+          setFormTimeValue(`${String(h).padStart(2, "0")}:${String(mi).padStart(2, "0")}`, true);
+        }
+      });
+      document.getElementById("fTime").addEventListener("wheel", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (e.deltaY === 0) return;
+        initFormTimeDrumPicker();
+        const rect = e.currentTarget.getBoundingClientRect();
+        const isHourSide = (e.clientX - rect.left) < rect.width / 2;
+        const dir = Math.sign(e.deltaY) * (e.shiftKey ? 5 : 1);
+        if (isHourSide && formHoursWheel) formHoursWheel.stepBy(dir, 130);
+        else if (formMinutesWheel) formMinutesWheel.stepBy(dir, 130);
+      }, { passive: false });
+
       document.getElementById("btnCloseCaseForm").addEventListener("click", requestCloseCaseForm);
       document.getElementById("btnCancelCaseForm").addEventListener("click", requestCloseCaseForm);
       document.getElementById("fStatusN").addEventListener("change", syncFormStatusControls);
       document.getElementById("fStatusY").addEventListener("change", syncFormStatusControls);
       document.getElementById("fDate").addEventListener("change", updateCarryHintInForm);
+      document.getElementById("btnFillSameDate").addEventListener("click", () => {
+        const occDate = document.getElementById("fDate").value;
+        if (!occDate) {
+          showToast("請先填寫發生日期。", { type: "warn" });
+          document.getElementById("fDate").focus();
+          return;
+        }
+        const comp = document.getElementById("fCompletedDate");
+        comp.value = occDate;
+        comp.removeAttribute("aria-invalid");
+        document.getElementById("errCompletedDate").textContent = "";
+      });
       document.getElementById("btnFillToday").addEventListener("click", () => {
         const comp = document.getElementById("fCompletedDate");
         comp.value = getLocalTodayStr();
